@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR" data-widget="maquinas">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Capacidade mensal da impressora · Dobra de Casa</title>
+  <link rel="stylesheet" href="./widgets.css">
+  <script defer src="./widgets.js"></script>
+</head>
+<body>
+<main class="widget">
+<div id="dobra-capacidade-l15150" lang="pt-BR">
+
+  <div class="dc-both text-small"><b>Epson L15150 · simulação mensal</b><span>16 páginas · 8 faces A4 por revista</span></div>
+  <div class="viz-controls">
+    <label class="form-label">Revistas aprovadas por mês
+      <input class="form-control" id="dc-quantity" type="number" inputmode="numeric" value="100" min="0" max="10000" step="1" required>
+    </label>
+    <label class="form-label">Descarte integral (%)
+      <input class="form-control" id="dc-loss" type="number" inputmode="decimal" value="5" min="0" max="99" step="0.1" required>
+    </label>
+  </div>
+  <div class="viz-controls">
+    <label class="form-label">Velocidade simulada (faces/min)
+      <input class="form-control" id="dc-speed" type="number" inputmode="decimal" value="3" min="0.1" max="9" step="0.1" required>
+    </label>
+    <label class="form-label">Provas e extras (faces A4/mês)
+      <input class="form-control" id="dc-proofs" type="number" inputmode="numeric" value="0" min="0" max="10000" step="1" required>
+    </label>
+  </div>
+  <div id="dc-error" class="text-destructive text-small" role="alert" hidden></div>
+  <div class="dc-output" aria-live="polite" aria-atomic="true">
+    <div>
+      <div class="dc-both"><strong class="dc-pct" id="dc-use"></strong><span id="dc-demand"></span></div>
+      <div class="dc-meter" aria-hidden="true"><i id="dc-under"></i><i id="dc-excess"></i><span id="dc-limit"></span></div>
+      <div class="dc-both dc-hint"><span>Referência mensal de 1.300 faces</span><b id="dc-remaining"></b></div>
+    </div>
+    <div class="dc-hours">
+      <span>Impressora</span><div class="dc-track" aria-hidden="true"><i id="dc-pressbar"></i></div><span class="dc-val" id="dc-press"></span>
+      <span>Operador</span><div class="dc-track" aria-hidden="true"><i id="dc-workbar"></i></div><span class="dc-val" id="dc-work"></span>
+    </div>
+    <div class="dc-hint">Carga mensal para produzir tudo internamente · 5 min de trabalho por tentativa. Impressão e acabamento podem ocorrer em paralelo.</div>
+    <div class="dc-routing">
+      <strong id="dc-plan"></strong>
+      <span class="dc-hint" id="dc-batch"></span>
+      <span class="dc-hint" id="dc-split"></span>
+    </div>
+  </div>
+</div>
+</main>
+</body>
+</html>

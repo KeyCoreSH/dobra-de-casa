@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR" data-widget="turno">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Composição do turno de uma máquina · Dobra de Casa</title>
+  <link rel="stylesheet" href="./widgets.css">
+  <script defer src="./widgets.js"></script>
+</head>
+<body>
+<main class="widget">
+<div id="dobra-turno" lang="pt-BR" role="group" aria-label="Distribuição do tempo de uma máquina durante um turno">
+  <div class="dt-caption">Simulação fictícia · 1 máquina · minutos por turno</div>
+  <div class="dt-fields">
+    <div><label class="form-label" for="dt-janela">Turno sem intervalos</label><input class="form-control" id="dt-janela" type="number" required min="1" step="1" value="480" inputmode="numeric" aria-describedby="dt-problema"></div>
+    <div><label class="form-label" for="dt-rodando">Rodando</label><input class="form-control" id="dt-rodando" type="number" required min="0" step="1" value="280" inputmode="numeric" aria-describedby="dt-problema"></div>
+    <div><label class="form-label" for="dt-preparo">Preparação e prova</label><input class="form-control" id="dt-preparo" type="number" required min="0" step="1" value="40" inputmode="numeric" aria-describedby="dt-problema"></div>
+    <div><label class="form-label" for="dt-falha">Parada por falha</label><input class="form-control" id="dt-falha" type="number" required min="0" step="1" value="30" inputmode="numeric" aria-describedby="dt-problema"></div>
+  </div>
+  <div class="dt-actions">
+    <span id="dt-total" class="tabular-nums"></span>
+    <button class="btn" type="button" id="dt-restaurar">Restaurar exemplo</button>
+  </div>
+  <div class="text-destructive" role="alert" id="dt-problema" hidden></div>
+  <section id="dt-resultado" aria-label="Composição e indicadores do turno" aria-live="polite" aria-atomic="true">
+    <div class="dt-bar" aria-hidden="true">
+      <span class="dt-run"></span><span class="dt-proof"></span><span class="dt-break"></span><span class="dt-idle"></span>
+    </div>
+    <ul class="dt-legend" role="list">
+      <li class="dt-run"><i class="dt-key" aria-hidden="true"></i>Rodando<b class="tabular-nums"></b></li>
+      <li class="dt-proof"><i class="dt-key" aria-hidden="true"></i>Preparação e prova<b class="tabular-nums"></b></li>
+      <li class="dt-break"><i class="dt-key" aria-hidden="true"></i>Parada por falha<b class="tabular-nums"></b></li>
+      <li class="dt-idle"><i class="dt-key" aria-hidden="true"></i>Tempo livre<b class="tabular-nums"></b></li>
+    </ul>
+    <div class="dt-summary">
+      <span>Utilização <strong id="dt-util" class="tabular-nums"></strong></span>
+      <span>Disponibilidade técnica <strong id="dt-disp" class="tabular-nums"></strong></span>
+    </div>
+  </section>
+</div>
+</main>
+</body>
+</html>

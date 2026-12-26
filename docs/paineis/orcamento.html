@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR" data-widget="orcamento">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Simulador do orçamento de compras · Dobra de Casa</title>
+  <link rel="stylesheet" href="./widgets.css">
+  <script defer src="./widgets.js"></script>
+</head>
+<body>
+<main class="widget">
+<section id="dobra-orcamento" lang="pt-BR" aria-label="Simulador de compras">
+  <div class="do-cabecalho" aria-live="polite" aria-atomic="true">
+    <div>Total estimado da compra</div>
+    <div class="do-total tabular-nums" id="do-total">R$ 1.212,29</div>
+  </div>
+  <div class="viz-controls" role="group" aria-label="Áreas da compra">
+    <button class="btn" type="button" aria-pressed="true" data-area="expedicao">Só expedição</button>
+    <button class="btn" type="button" aria-pressed="false" data-area="producao">Só produção</button>
+    <button class="btn" type="button" aria-pressed="false" data-area="ambas">As duas</button>
+  </div>
+  <div class="do-opcoes">
+    <div class="viz-controls">
+      <div id="do-precos" hidden>
+        <label class="form-label" for="do-base">Preço de produção
+          <select class="form-select" id="do-base">
+            <option value="revisado">Revisado</option>
+            <option value="inicial">Estudo inicial</option>
+            <option value="alternativo">Outra loja</option>
+          </select>
+        </label>
+      </div>
+      <label class="form-label" for="do-extra">Frete e instalação (R$) · opcional
+        <input id="do-extra" class="form-control" type="number" value="0" min="0" step="0.01" inputmode="decimal" placeholder="0,00" aria-describedby="do-erro">
+      </label>
+    </div>
+    <div class="text-destructive do-erro" role="alert" id="do-erro" hidden></div>
+  </div>
+  <div id="do-grafico">
+    <div class="do-barra" aria-hidden="true"><span class="do-m" style="width:96.62%"></span><span class="do-p" style="width:3.38%"></span><span class="do-e" style="width:0"></span></div>
+    <div class="do-legenda tabular-nums" role="group" aria-label="Composição da compra">
+      <div><i class="do-m"></i>Equipamentos e kits</div><span data-valor>R$ 1.171,29</span><span data-parte>96,6%</span>
+      <div><i class="do-p"></i>Insumos e peças</div><span data-valor>R$ 41,00</span><span data-parte>3,4%</span>
+      <div><i class="do-e"></i>Frete e instalação</div><span data-valor>R$ 0,00</span><span data-parte>0,0%</span>
+    </div>
+  </div>
+  <details class="do-grupo" id="do-itens">
+    <summary class="cursor-interaction">Itens da compra <span id="do-contagem" class="text-small">(4)</span></summary>
+    <table class="table table-sm">
+      <thead><tr><th scope="col">Item</th><th scope="col" class="text-end">Valor</th></tr></thead>
+      <tbody id="do-lista"></tbody>
+    </table>
+  </details>
+</section>
+</main>
+</body>
+</html>

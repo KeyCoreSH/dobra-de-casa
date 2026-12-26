@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR" data-widget="caixa">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Projeção mensal de caixa e assinaturas · Dobra de Casa</title>
+  <link rel="stylesheet" href="./widgets.css">
+  <script defer src="./widgets.js"></script>
+</head>
+<body>
+<main class="widget">
+<div id="dc-receita-anual" lang="pt-BR">
+
+  <div class="viz-controls">
+    <label class="form-label">Cenário
+      <select class="form-select" id="dc-opcao">
+        <option>Base</option><option>Adverso</option><option>Tração</option><option>Sem vendas</option>
+      </select>
+    </label>
+    <label class="form-label">Indicador
+      <select class="form-select" id="dc-serie">
+        <option value="ativas">Assinaturas ativas</option>
+        <option value="caixa">Caixa necessário</option>
+      </select>
+    </label>
+  </div>
+  <div class="dc-k" aria-live="polite" aria-atomic="true">
+    <div><span class="text-small">Capital com reserva de 15%</span><strong id="dc-capital"></strong></div>
+    <div><span class="text-small">Resultado operacional anual</span><strong id="dc-ano"></strong></div>
+  </div>
+  <div class="dc-legend text-small">
+    <span><i aria-hidden="true"></i><b id="dc-leg"></b></span>
+    <span><i aria-hidden="true" id="dc-marca"></i><span id="dc-alvo"></span></span>
+  </div>
+  <svg class="dc-plot cursor-interaction" role="img" xmlns="http://www.w3.org/2000/svg"></svg>
+  <div>
+    <label class="form-label" for="dc-mes"><span class="dc-read" id="dc-detalhe"></span></label>
+    <input id="dc-mes" type="range" class="form-range" min="1" max="12" value="12" step="1" aria-label="Mês da projeção">
+  </div>
+</div>
+</main>
+</body>
+</html>
