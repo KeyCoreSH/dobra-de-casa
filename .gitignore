@@ -1,0 +1,12 @@
+.DS_Store
+.env
+.env.*
+*.pem
+node_modules/
+__pycache__/
+*.log
+*.tmp
+.openai/
+.cache/
+*.bak
+*.swp
