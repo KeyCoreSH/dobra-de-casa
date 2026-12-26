@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR" data-widget="margem">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Margem por edição e equilíbrio mensal · Dobra de Casa</title>
+  <link rel="stylesheet" href="./widgets.css">
+  <script defer src="./widgets.js"></script>
+</head>
+<body>
+<main class="widget">
+<div id="dc-margem-por-edicao" lang="pt-BR">
+
+  <div class="viz-controls">
+    <label class="form-label">Gráfica por edição
+      <select class="form-select" id="dm-preco">
+        <option value="18">R$ 18,00</option>
+        <option value="22" selected>R$ 22,00</option>
+        <option value="34">R$ 34,00</option>
+      </select>
+    </label>
+    <label class="form-label">Frete por endereço
+      <select class="form-select" id="dm-envio">
+        <option value="19.2">R$ 19,20 · Carta se aceita</option>
+        <option value="20" selected>R$ 20,00 · Orçamento</option>
+        <option value="25.8">R$ 25,80 · Retirada no Recife</option>
+        <option value="35">R$ 35,00 · Estresse</option>
+        <option value="45.5">R$ 45,50 · São Paulo</option>
+        <option value="65">R$ 65,00 · Estresse</option>
+      </select>
+    </label>
+  </div>
+  <div aria-live="polite" aria-atomic="true">
+    <div class="dm-totais">
+      <div><span class="text-small">Margem por edição</span><strong id="dm-margem"></strong><span class="text-small" id="dm-taxa"></span></div>
+      <div><span class="text-small">Equilíbrio mensal</span><strong id="dm-ponto"></strong><span class="text-small" id="dm-reforco"></span></div>
+    </div>
+  </div>
+  <div class="dm-plot" role="group" aria-label="Margem de contribuição em reais para cada frete">
+    <span class="dm-note">Frete (R$)</span><span class="dm-axis dm-note"><span>0</span></span><span class="dm-note">Margem (R$)</span>
+  </div>
+</div>
+</main>
+</body>
+</html>

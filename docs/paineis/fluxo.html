@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR" data-widget="fluxo">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Decisões entre a assinatura e a entrega · Dobra de Casa</title>
+  <link rel="stylesheet" href="./widgets.css">
+  <script defer src="./widgets.js"></script>
+</head>
+<body>
+<main class="widget">
+<div id="dobra-fluxo" lang="pt-BR" role="group" aria-label="Fluxo de decisão da assinatura até o recebimento. Cada desvio mostra como retomar o pedido.">
+  <svg class="df-def" aria-hidden="true" fill="none">
+    <defs>
+      <marker id="df-seta" orient="auto" markerUnits="userSpaceOnUse" refX="8" refY="5" markerWidth="10" markerHeight="10">
+        <path d="M1 1L8 5 1 9" fill="none" stroke="var(--trilha)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+      <marker id="df-desvio" orient="auto" markerUnits="userSpaceOnUse" refX="8" refY="5" markerWidth="10" markerHeight="10">
+        <path d="M1 1L8 5 1 9" fill="none" stroke="var(--desvio)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+    </defs>
+  </svg>
+  <div class="df-grafo">
+    <div class="df-marco">Assinatura sem cobrança</div>
+    <div class="df-sim"><svg aria-hidden="true"><line x1="50%" y1="2" x2="50%" y2="29" stroke="currentColor" stroke-width="1.6" marker-end="url(#df-seta)"/></svg><span>Convidar a família</span></div>
+    <div class="df-pergunta" id="df-historias"><span class="df-papel">Equipe editorial</span>Há de 6 a 11 histórias autorizadas?</div>
+    <div class="df-nao"><span>Não</span><svg aria-hidden="true"><line x1="1" x2="96%" y1="50%" y2="50%" stroke="currentColor" stroke-width="1.6" marker-end="url(#df-desvio)"/></svg></div>
+    <details class="df-acao" name="df-desvios">
+      <summary class="cursor-interaction" aria-describedby="df-historias">Ajustar a seleção</summary>
+      <div class="df-como"><span><b>Organizador</b> · Escolher até 11 histórias. Excluir fotos sem autorização.</span><span class="df-volta"><b>Retomada</b> · Com menos de seis, pausar sem cobrar e reagendar a coleta.</span></div>
+    </details>
+    <div class="df-sim"><svg aria-hidden="true"><line x1="50%" y1="2" x2="50%" y2="29" stroke="currentColor" stroke-width="1.6" marker-end="url(#df-seta)"/></svg><span><strong>Sim</strong> · Gerar prévia</span></div>
+    <div class="df-pergunta" id="df-prova"><span class="df-papel">Organizador</span>Aprovou a prévia e o endereço?</div>
+    <div class="df-nao"><span>Não</span><svg aria-hidden="true"><line x1="1" x2="96%" y1="50%" y2="50%" stroke="currentColor" stroke-width="1.6" marker-end="url(#df-desvio)"/></svg></div>
+    <details class="df-acao" name="df-desvios">
+      <summary class="cursor-interaction" aria-describedby="df-prova">Pausar sem cobrar</summary>
+      <div class="df-como"><span><b>Equipe</b> · Corrigir a prévia. Após 48 horas sem resposta, suspender a edição.</span><span class="df-volta"><b>Retomada</b> · Reagendar e pedir aceite da versão atual, do preço e do prazo.</span></div>
+    </details>
+    <div class="df-sim"><svg aria-hidden="true"><line x1="50%" y1="2" x2="50%" y2="29" stroke="currentColor" stroke-width="1.6" marker-end="url(#df-seta)"/></svg><span><strong>Sim</strong> · Cobrar uma vez</span></div>
+    <div class="df-pergunta" id="df-pago"><span class="df-papel">Provedor de pagamento</span>Confirmou a transação?</div>
+    <div class="df-nao"><span>Não</span><svg aria-hidden="true"><line x1="1" x2="96%" y1="50%" y2="50%" stroke="currentColor" stroke-width="1.6" marker-end="url(#df-desvio)"/></svg></div>
+    <details class="df-acao" name="df-desvios">
+      <summary class="cursor-interaction" aria-describedby="df-pago">Bloquear a impressão</summary>
+      <div class="df-como"><span><b>Atendimento</b> · Consultar a transação antes de nova tentativa. Se recusada, pedir atualização do cartão.</span><span class="df-volta"><b>Retomada</b> · Liberar só o pedido pago. Estornar qualquer duplicidade.</span></div>
+    </details>
+    <div class="df-sim"><svg aria-hidden="true"><line x1="50%" y1="2" x2="50%" y2="29" stroke="currentColor" stroke-width="1.6" marker-end="url(#df-seta)"/></svg><span><strong>Sim</strong> · Imprimir a versão aprovada</span></div>
+    <div class="df-pergunta" id="df-codigos"><span class="df-papel">Expedição</span>Os códigos das folhas e da etiqueta coincidem?</div>
+    <div class="df-nao"><span>Não</span><svg aria-hidden="true"><line x1="1" x2="96%" y1="50%" y2="50%" stroke="currentColor" stroke-width="1.6" marker-end="url(#df-desvio)"/></svg></div>
+    <details class="df-acao" name="df-desvios">
+      <summary class="cursor-interaction" aria-describedby="df-codigos">Isolar o lote</summary>
+      <div class="df-como"><span><b>Expedição</b> · Conferir todas as peças. Se houve troca, acionar a equipe de privacidade.</span><span class="df-volta"><b>Retomada</b> · Refazer o exemplar incorreto e conferir os códigos antes de lacrar.</span></div>
+    </details>
+    <div class="df-sim"><svg aria-hidden="true"><line x1="50%" y1="2" x2="50%" y2="29" stroke="currentColor" stroke-width="1.6" marker-end="url(#df-seta)"/></svg><span><strong>Sim</strong> · Lacrar e postar</span></div>
+    <div class="df-pergunta" id="df-entrega"><span class="df-papel">Família</span>A revista chegou em bom estado?</div>
+    <div class="df-nao"><span>Não</span><svg aria-hidden="true"><line x1="1" x2="96%" y1="50%" y2="50%" stroke="currentColor" stroke-width="1.6" marker-end="url(#df-desvio)"/></svg></div>
+    <details class="df-acao" name="df-desvios">
+      <summary class="cursor-interaction" aria-describedby="df-entrega">Avaliar reposição sem cobrar</summary>
+      <div class="df-como"><span><b>Atendimento</b> · Apurar atraso, dano ou extravio. Oferecer reposição ou devolução quando cabível.</span><span class="df-volta"><b>Reposição</b> · Reimprimir no pedido original, sem nova cobrança. Conferir a etiqueta e reenviar.</span></div>
+    </details>
+    <div class="df-sim"><svg aria-hidden="true"><line x1="50%" y1="2" x2="50%" y2="29" stroke="currentColor" stroke-width="1.6" marker-end="url(#df-seta)"/></svg><span><strong>Sim</strong> · Registrar o recebimento</span></div>
+    <div class="df-marco">Edição entregue</div>
+    <div class="df-fim">Próxima edição com novo aceite</div>
+  </div>
+</div>
+</main>
+</body>
+</html>

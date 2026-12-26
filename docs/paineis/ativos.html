@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="pt-BR" data-widget="ativos">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Controle de arquivos, máquinas e insumos · Dobra de Casa</title>
+  <link rel="stylesheet" href="./widgets.css">
+  <script defer src="./widgets.js"></script>
+</head>
+<body>
+<main class="widget">
+<div id="dc-ativos" lang="pt-BR">
+
+  <div class="viz-row" role="group" aria-label="Tipo de ativo">
+    <button type="button" class="btn" aria-controls="dc-ativos-fluxo" aria-pressed="true" data-asset="arquivos">Fotos e PDFs</button>
+    <button type="button" class="btn" aria-controls="dc-ativos-fluxo" aria-pressed="false" data-asset="maquinas">Máquinas</button>
+    <button type="button" class="btn" aria-controls="dc-ativos-fluxo" aria-pressed="false" data-asset="insumos">Insumos</button>
+  </div>
+  <section class="map" id="dc-ativos-fluxo" aria-live="polite" aria-atomic="true"></section>
+</div>
+</main>
+</body>
+</html>
